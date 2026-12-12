@@ -192,7 +192,9 @@ class PostgresVDB:
 
         self._engine: Optional[PGEngine] = None
         self._store: Optional[PGVectorStore] = None
-        self.vector_size: Optional[int] = kwargs.get("vector_size", 2048)
+        default_vector_size = int(os.environ.get("EMBED_VECTOR_SIZE", "2048"))
+        self._vector_size_explicit: bool = "vector_size" in kwargs
+        self.vector_size: Optional[int] = kwargs.get("vector_size", default_vector_size)
 
     # ------------------------------------------------------------------
     # Engine / store lifecycle
@@ -392,6 +394,14 @@ class PostgresVDB:
                 "PostgresVDB.write_to_index: no rows to insert (skipped %d)", skipped
             )
             return 0
+
+        if (
+            not self._vector_size_explicit
+            and self._store is None
+            and embeddings
+            and not self._table_exists()
+        ):
+            self.vector_size = len(embeddings[0])
 
         store = self._get_store()
         assert store is not None  # vector_size was provided

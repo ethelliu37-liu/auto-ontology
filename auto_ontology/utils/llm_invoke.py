@@ -221,11 +221,14 @@ def _build_client(
 ) -> BaseChatModel:
     """Build a chat client for the given model/endpoint.
 
-    OpenAI-family models (``openai/``, ``azure/``, ``aws/`` prefixes) go through
+    OpenAI-family models (``openai/``, ``azure/``, ``aws/``, ``deepseek-``
+    prefixes, or DeepSeek's OpenAI-compatible API endpoint) go through
     ``ChatOpenAI``, which supports structured output. Everything else uses
     ``ChatNVIDIA``.
     """
-    if model.startswith(("openai/", "azure/", "aws/")):
+    if model.startswith(("openai/", "azure/", "aws/", "deepseek-")) or (
+        "api.deepseek.com" in base_url
+    ):
         from langchain_openai import ChatOpenAI
 
         return ChatOpenAI(
