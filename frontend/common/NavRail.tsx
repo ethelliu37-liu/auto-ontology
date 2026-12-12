@@ -34,6 +34,7 @@ const navItems: NavItem[] = [
 	{ designIcon: 'observability', href: '/analysis', label: 'Analysis' },
 	{ designIcon: 'exploration', href: '/exploration', label: 'Exploration' },
 	{ designIcon: 'data', href: '/data', label: 'Data' },
+	{ icon: IconName.Description, href: '/guide', label: '使用教程' },
 	{ icon: IconName.ChartLine, href: '/analytics', label: 'Analytics', adminOnly: true },
 	// Settings is admin-only and now also contains Users and Single Sign-On
 	// (see app/settings/*). Viewers don't see it.

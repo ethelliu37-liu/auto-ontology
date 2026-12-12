@@ -23,6 +23,7 @@ const SECTION_LABELS: Record<string, string> = {
 	'/analysis': 'Analysis',
 	'/exploration': 'Exploration',
 	'/data': 'Data',
+	'/guide': '使用教程',
 	'/analytics': 'Analytics',
 	'/settings': 'Settings',
 };
