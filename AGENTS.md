@@ -91,3 +91,8 @@ skills:
 Skills must stay free of staging hostnames, cluster names, Vault paths, and
 credentials — the catalog is public even when Auto-Ontology itself is
 access-restricted.
+
+## 注意事项
+
+1. 每次改动完成后，都必须创建一个对应的 Git commit，以便后续追踪和回滚。
+2. 每次改动后，都必须编写或更新相关测试，并在交付给用户前，确保所有测试和验证全部通过。
