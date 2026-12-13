@@ -7,6 +7,8 @@ import re
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 USER_GUIDE_PATH = REPO_ROOT / "使用教程.md"
+USER_GUIDE_HTML_PATH = REPO_ROOT / "使用教程.html"
+AGENTS_MD_PATH = REPO_ROOT / "AGENTS.md"
 
 
 def test_user_guide_exists_and_has_core_sections() -> None:
@@ -36,3 +38,25 @@ def test_user_guide_relative_links_resolve() -> None:
     for rel_path in relative_links:
         target = (REPO_ROOT / rel_path).resolve()
         assert target.exists(), f"Broken relative link in 使用教程.md: {rel_path}"
+
+
+def test_user_guide_html_exists_and_has_sections_and_toc() -> None:
+    assert USER_GUIDE_HTML_PATH.is_file(), (
+        f"Missing HTML user guide: {USER_GUIDE_HTML_PATH}"
+    )
+    html = USER_GUIDE_HTML_PATH.read_text(encoding="utf-8")
+
+    assert "<!DOCTYPE html>" in html
+    assert "<title>NVIDIA Auto-Ontology 使用教程</title>" in html
+    assert 'id="searchInput"' in html
+    for idx in range(1, 9):
+        assert f'href="#sec-{idx}"' in html, f"Missing TOC link #sec-{idx}"
+        assert f'id="sec-{idx}"' in html, f"Missing section anchor sec-{idx}"
+
+
+def test_agents_md_records_browser_html_output_rule() -> None:
+    content = AGENTS_MD_PATH.read_text(encoding="utf-8")
+    assert "## 注意事项" in content
+    assert "Git commit" in content
+    assert "测试" in content
+    assert "HTML" in content and "浏览器" in content
